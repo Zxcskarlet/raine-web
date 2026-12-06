@@ -9,26 +9,42 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#09090d;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-header{padding:22px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #25232f}
+header{height:70px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #25232f;position:sticky;top:0;background:#09090dee;backdrop-filter:blur(15px);z-index:5}
 .logo{font-size:27px;font-weight:900;letter-spacing:3px;color:#a78bfa}
-.online{font-size:12px;color:#a78bfa}
-main{max-width:950px;margin:auto;padding:25px 18px 100px}
-.welcome{margin:20px 0 25px}
-.welcome h1{font-size:28px;margin-bottom:8px}
-.muted{color:#858392;font-size:14px}
-.balance{background:linear-gradient(135deg,#211735,#11111b);border:1px solid #49346c;border-radius:22px;padding:24px;margin:20px 0}
+.online{font-size:11px;color:#a78bfa}
+main{max-width:950px;margin:auto;padding:22px 18px 110px}
+.page{display:none;animation:show .3s ease}
+.page.active{display:block}
+@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.welcome{margin:18px 0 25px}
+.welcome h1{font-size:28px;margin:9px 0}
+.muted{color:#858392;font-size:13px}
+.balance{background:linear-gradient(135deg,#291b43,#11111b);border:1px solid #49346c;border-radius:22px;padding:24px;margin:20px 0;box-shadow:0 10px 35px #8b5cf622}
 .balance small{color:#b9a2df}
-.amount{font-size:36px;font-weight:800;margin:12px 0}
+.amount{font-size:38px;font-weight:900;margin:13px 0}
 .currency{color:#a78bfa}
-.section-title{font-size:19px;margin:30px 0 15px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.game{background:#15141d;border:1px solid #292735;border-radius:17px;padding:20px;min-height:125px}
-.game .emoji{font-size:28px;margin-bottom:12px}
-.game h3{margin-bottom:6px}
+.section-title{font-size:19px;margin:27px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.game,.card{background:#15141d;border:1px solid #292735;border-radius:18px;padding:19px;transition:.2s}
+.game{min-height:130px;cursor:pointer}
+.game:active{transform:scale(.96);border-color:#a78bfa}
+.emoji{font-size:29px;margin-bottom:12px}
+.game h3{margin-bottom:7px}
 .game p{font-size:12px;color:#858392}
-.profile{background:#15141d;border:1px solid #292735;border-radius:17px;padding:20px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#111019ed;backdrop-filter:blur(20px);border-top:1px solid #302b3d;display:flex;justify-content:space-around;padding:14px 5px calc(14px + env(safe-area-inset-bottom))}
-nav span{font-size:12px;color:#b9a2df;text-align:center}
+.profile{background:#15141d;border:1px solid #292735;border-radius:18px;padding:20px}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:15px}
+.stat{background:#15141d;border:1px solid #292735;border-radius:15px;padding:17px}
+.stat strong{display:block;font-size:23px;margin-bottom:6px;color:#b99aff}
+.stat span{font-size:12px;color:#858392}
+button{border:0;cursor:pointer;font-size:14px}
+.action{background:#8b5cf6;color:white;border-radius:12px;padding:13px 18px;margin-top:17px;font-weight:bold}
+.action:active{transform:scale(.97)}
+.back{background:#24212e;color:#c9b8ed;border-radius:10px;padding:10px 15px;margin-bottom:20px}
+.empty{text-align:center;padding:35px 15px;color:#858392}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111019ed;backdrop-filter:blur(20px);border-top:1px solid #302b3d;display:flex;justify-content:space-around;padding:12px 4px calc(12px + env(safe-area-inset-bottom));z-index:10}
+nav button{background:none;color:#858392;font-size:11px;min-width:55px}
+nav button b{display:block;font-size:20px;margin-bottom:5px}
+nav button.active{color:#b99aff}
 footer{text-align:center;color:#625f70;font-size:11px;margin-top:35px}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
@@ -38,37 +54,102 @@ footer{text-align:center;color:#625f70;font-size:11px;margin-top:35px}
 <div class="logo">RAINE</div>
 <div class="online">● GAMING PLATFORM</div>
 </header>
+
 <main>
-<section class="welcome">
+
+<section class="page active" id="home">
+<div class="welcome">
 <p class="muted">WELCOME TO RAINE</p>
 <h1>Твоя игровая территория.</h1>
 <p class="muted">Играй. Побеждай. Развивайся.</p>
-</section>
-<section class="balance">
+</div>
+<div class="balance">
 <small>ТВОЙ БАЛАНС</small>
 <div class="amount">500 <span class="currency">RC</span></div>
 <p class="muted">Демо-баланс интерфейса</p>
-</section>
+</div>
 <h2 class="section-title">🎮 Игровой зал</h2>
 <div class="grid">
-<div class="game"><div class="emoji">🎲</div><h3>DICE</h3><p>Испытай удачу</p></div>
-<div class="game"><div class="emoji">📈</div><h3>HIGHER</h3><p>Больше или меньше</p></div>
-<div class="game"><div class="emoji">🎰</div><h3>CASINO</h3><p>Игровой зал</p></div>
-<div class="game"><div class="emoji">🏆</div><h3>RANKING</h3><p>Рейтинг игроков</p></div>
+<div class="game" onclick="openGame('dice')"><div class="emoji">🎲</div><h3>DICE</h3><p>Испытай удачу</p></div>
+<div class="game" onclick="openGame('higher')"><div class="emoji">📈</div><h3>HIGHER</h3><p>Больше или меньше</p></div>
+<div class="game" onclick="showPage('games')"><div class="emoji">🎰</div><h3>CASINO</h3><p>Игровой зал</p></div>
+<div class="game" onclick="showPage('top')"><div class="emoji">🏆</div><h3>RANKING</h3><p>Рейтинг игроков</p></div>
 </div>
-<h2 class="section-title">👤 Профиль</h2>
-<section class="profile">
-<h3>Игрок RAINE</h3>
-<p class="muted" style="margin-top:8px">Уровень: 1</p>
-<p class="muted" style="margin-top:6px">Победы: 0 · Поражения: 0</p>
 </section>
+
+<section class="page" id="games">
+<h1>🎮 Игровой зал</h1>
+<p class="muted" style="margin-top:8px">Выбери свою игру</p>
+<div class="grid" style="margin-top:22px">
+<div class="game" onclick="openGame('dice')"><div class="emoji">🎲</div><h3>DICE</h3><p>Кости и удача</p></div>
+<div class="game" onclick="openGame('higher')"><div class="emoji">📈</div><h3>HIGHER</h3><p>Больше или меньше</p></div>
+</div>
+</section>
+
+<section class="page" id="top">
+<h1>🏆 Рейтинг RAINE</h1>
+<p class="muted" style="margin-top:8px">Лучшие игроки платформы</p>
+<div class="empty">🏆<br><br>Рейтинг пока пуст.<br>Скоро здесь появятся игроки!</div>
+</section>
+
+<section class="page" id="profile">
+<h1>👤 Профиль</h1>
+<div class="profile" style="margin-top:22px">
+<h2>Игрок RAINE</h2>
+<p class="muted" style="margin-top:8px">Уровень 1</p>
+</div>
+<div class="stat-grid">
+<div class="stat"><strong>0</strong><span>Победы</span></div>
+<div class="stat"><strong>0</strong><span>Поражения</span></div>
+<div class="stat"><strong>0</strong><span>Всего игр</span></div>
+<div class="stat"><strong>0 RC</strong><span>Выиграно</span></div>
+</div>
+</section>
+
+<section class="page" id="dice">
+<button class="back" onclick="showPage('games')">← Назад</button>
+<h1>🎲 RAINE DICE</h1>
+<p class="muted" style="margin-top:10px">Игра в кости</p>
+<div class="card" style="margin-top:22px">
+<div class="emoji">🎲</div>
+<h2>Скоро здесь будет игра</h2>
+<p class="muted" style="margin-top:10px">Подключим настоящую механику RAINE DICE.</p>
+</div>
+</section>
+
+<section class="page" id="higher">
+<button class="back" onclick="showPage('games')">← Назад</button>
+<h1>📈 RAINE HIGHER</h1>
+<p class="muted" style="margin-top:10px">Больше или меньше</p>
+<div class="card" style="margin-top:22px">
+<div class="emoji">📈</div>
+<h2>Скоро здесь будет игра</h2>
+<p class="muted" style="margin-top:10px">Подключим настоящую механику RAINE HIGHER.</p>
+</div>
+</section>
+
 <footer>RAINE WEB · GAMING PLATFORM</footer>
 </main>
+
 <nav>
-<span>🏠<br>Главная</span>
-<span>🎮<br>Игры</span>
-<span>🏆<br>Рейтинг</span>
-<span>👤<br>Профиль</span>
+<button class="active" onclick="showPage('home',this)"><b>⌂</b>Главная</button>
+<button onclick="showPage('games',this)"><b>🎮</b>Игры</button>
+<button onclick="showPage('top',this)"><b>🏆</b>Рейтинг</button>
+<button onclick="showPage('profile',this)"><b>👤</b>Профиль</button>
 </nav>
+
+<script>
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+else document.querySelectorAll('nav button')[1].classList.add('active');
+window.scrollTo(0,0);
+}
+function openGame(id){
+showPage(id);
+}
+</script>
 </body>
 </html>
