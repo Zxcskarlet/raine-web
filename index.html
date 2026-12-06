@@ -3,153 +3,569 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#09090d">
-<title>RAINE — Gaming Platform</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#08070e">
+<title>RAINE — Premium Gaming</title>
 <style>
+:root{
+ --bg:#08070e;--panel:#12101d;--panel2:#191526;
+ --purple:#a879ff;--pink:#ed76ff;--muted:#89849b;
+ --border:#302743;--green:#65f0b0;--red:#ff668d;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#09090d;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-header{height:70px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #25232f;position:sticky;top:0;background:#09090dee;backdrop-filter:blur(15px);z-index:5}
-.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:#a78bfa}
-.online{font-size:11px;color:#a78bfa}
-main{max-width:950px;margin:auto;padding:22px 18px 110px}
-.page{display:none;animation:show .3s ease}
+body{
+ background:radial-gradient(ellipse at 50% -20%,#39205b 0%,#100d1b 38%,#08070e 75%);
+ color:#fff;font-family:Inter,Arial,sans-serif;min-height:100vh;
+ overflow-x:hidden
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+ height:70px;padding:0 20px;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid #ffffff12;
+ position:sticky;top:0;background:#0b0913dd;
+ backdrop-filter:blur(22px);z-index:10
+}
+.logo{font-size:26px;font-weight:1000;letter-spacing:4px;
+ background:linear-gradient(100deg,#fff,#b58aff,#ed76ff);
+ -webkit-background-clip:text;color:transparent}
+.online{font-size:10px;color:var(--green);letter-spacing:1px}
+main{max-width:980px;margin:auto;padding:22px 16px 115px}
+.page{display:none;animation:pageIn .4s ease}
 .page.active{display:block}
-@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.welcome{margin:18px 0 25px}
-.welcome h1{font-size:28px;margin:9px 0}
-.muted{color:#858392;font-size:13px}
-.balance{background:linear-gradient(135deg,#291b43,#11111b);border:1px solid #49346c;border-radius:22px;padding:24px;margin:20px 0;box-shadow:0 10px 35px #8b5cf622}
-.balance small{color:#b9a2df}
-.amount{font-size:38px;font-weight:900;margin:13px 0}
-.currency{color:#a78bfa}
-.section-title{font-size:19px;margin:27px 0 15px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.game,.card{background:#15141d;border:1px solid #292735;border-radius:18px;padding:19px;transition:.2s}
-.game{min-height:130px;cursor:pointer}
-.game:active{transform:scale(.96);border-color:#a78bfa}
-.emoji{font-size:29px;margin-bottom:12px}
-.game h3{margin-bottom:7px}
-.game p{font-size:12px;color:#858392}
-.profile{background:#15141d;border:1px solid #292735;border-radius:18px;padding:20px}
-.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:15px}
-.stat{background:#15141d;border:1px solid #292735;border-radius:15px;padding:17px}
-.stat strong{display:block;font-size:23px;margin-bottom:6px;color:#b99aff}
-.stat span{font-size:12px;color:#858392}
-button{border:0;cursor:pointer;font-size:14px}
-.action{background:#8b5cf6;color:white;border-radius:12px;padding:13px 18px;margin-top:17px;font-weight:bold}
-.action:active{transform:scale(.97)}
-.back{background:#24212e;color:#c9b8ed;border-radius:10px;padding:10px 15px;margin-bottom:20px}
-.empty{text-align:center;padding:35px 15px;color:#858392}
-nav{position:fixed;bottom:0;left:0;right:0;background:#111019ed;backdrop-filter:blur(20px);border-top:1px solid #302b3d;display:flex;justify-content:space-around;padding:12px 4px calc(12px + env(safe-area-inset-bottom));z-index:10}
-nav button{background:none;color:#858392;font-size:11px;min-width:55px}
-nav button b{display:block;font-size:20px;margin-bottom:5px}
-nav button.active{color:#b99aff}
-footer{text-align:center;color:#625f70;font-size:11px;margin-top:35px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:27px;letter-spacing:-.7px}
+h2{font-size:19px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.eyebrow{font-size:10px;color:#c6a3ff;letter-spacing:2px;font-weight:800}
+.hero{padding:18px 3px 22px}
+.hero h1{font-size:31px;margin:9px 0}
+.hero h1 span{color:var(--purple)}
+.balance{
+ position:relative;overflow:hidden;padding:23px;border-radius:24px;
+ background:linear-gradient(120deg,#30204e,#191326 60%,#21132d);
+ border:1px solid #9c70df55;box-shadow:0 15px 50px #8e52d522
+}
+.balance:after{content:"";position:absolute;width:190px;height:190px;
+ right:-75px;top:-95px;border-radius:50%;
+ background:#bd79ff33;filter:blur(15px)}
+.balance-label{font-size:11px;color:#c7b1e9;letter-spacing:1.5px}
+.balance-number{font-size:39px;font-weight:900;margin:10px 0}
+.balance-number small{font-size:15px;color:#c6a3ff}
+.balance-foot{font-size:11px;color:#a59ab8}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:27px 2px 14px}
+.section-head h2{font-size:19px}
+.pill{font-size:10px;color:#c5a4ff;background:#9c65ff19;border:1px solid #a879ff44;padding:6px 10px;border-radius:30px}
+.games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.game-card{
+ position:relative;overflow:hidden;min-height:160px;padding:17px;
+ border-radius:21px;border:1px solid var(--border);
+ background:linear-gradient(145deg,#1c1729,#100e18);
+ transition:transform .2s,border .2s;cursor:pointer
+}
+.game-card:active{transform:scale(.97);border-color:var(--purple)}
+.game-card:before{content:"";position:absolute;width:110px;height:110px;
+ right:-40px;top:-35px;border-radius:50%;background:#a879ff22;filter:blur(22px)}
+.game-icon{font-size:36px;margin-bottom:17px;filter:drop-shadow(0 5px 15px #a879ff55)}
+.game-card h3{font-size:17px;letter-spacing:1px}
+.game-card p{font-size:11px;color:var(--muted);margin-top:7px}
+.game-tag{position:absolute;right:13px;top:13px;font-size:9px;color:#c9a8ff}
+.panel{
+ background:linear-gradient(145deg,#191526,#100e18);
+ border:1px solid var(--border);border-radius:23px;padding:19px;
+ box-shadow:0 12px 35px #0003
+}
+.back{background:#211b30;color:#d4c1f3;padding:10px 15px;border-radius:11px;margin-bottom:20px}
+.game-head{margin-bottom:20px}
+.game-head h1{margin-top:5px}
+.game-head p{margin-top:7px}
+.field{margin-top:16px}
+.field label{display:block;font-size:12px;color:#b9a9d0;margin-bottom:8px}
+.field input,.field select{
+ width:100%;padding:14px;background:#0c0a13;color:white;
+ border:1px solid #3a304b;border-radius:12px;outline:none
+}
+.field input:focus,.field select:focus{border-color:var(--purple)}
+.primary{
+ width:100%;padding:15px;border:0;border-radius:14px;margin-top:18px;
+ color:#fff;font-weight:900;letter-spacing:1px;
+ background:linear-gradient(100deg,#7948d5,#ad69ef,#d56bea);
+ box-shadow:0 7px 25px #a05aff33;transition:.2s
+}
+.primary:active{transform:scale(.98);filter:brightness(1.15)}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:#282139;color:#e3d4ff;border:1px solid #55416d}
+.result{
+ text-align:center;min-height:60px;padding:15px;margin-top:15px;
+ background:#0b0912;border:1px solid #302640;border-radius:14px;
+ font-size:13px;line-height:1.7;color:#c8bfd7
+}
+.win{color:var(--green);font-weight:900}
+.lose{color:var(--red);font-weight:900}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
+.stat{background:#171321;border:1px solid var(--border);border-radius:16px;padding:16px}
+.stat strong{display:block;color:#c49cff;font-size:23px;margin-bottom:5px}
+.stat span{font-size:11px;color:var(--muted)}
+.dice-stage{display:flex;justify-content:center;gap:18px;padding:25px 0}
+.die{
+ width:83px;height:83px;border-radius:19px;display:grid;place-items:center;
+ font-size:62px;background:linear-gradient(145deg,#fff,#d9c9f5);
+ color:#21152f;box-shadow:0 9px 30px #a879ff44,inset 0 2px 5px #fff;
+}
+.die.roll{animation:diceRoll .75s cubic-bezier(.2,.8,.2,1)}
+@keyframes diceRoll{
+ 0%{transform:rotate(0) scale(1)}
+ 25%{transform:rotate(130deg) scale(1.18) translateY(-12px)}
+ 55%{transform:rotate(270deg) scale(.9) translateY(5px)}
+ 100%{transform:rotate(360deg) scale(1)}
+}
+.total{text-align:center;font-size:12px;color:var(--muted)}
+.total strong{display:block;font-size:35px;color:white;margin-top:5px}
+.number-row{display:flex;gap:8px;overflow:auto;padding:4px 0}
+.number-row button{flex:1;min-width:37px;padding:12px 4px;border-radius:10px;
+ background:#211b30;color:#ddd;border:1px solid #3c304e}
+.number-row button.selected{background:#7546bd;border-color:#c49cff;color:#fff}
+.higher-numbers{display:flex;align-items:center;justify-content:center;gap:15px;margin:25px 0}
+.number-box{
+ flex:1;text-align:center;padding:22px 5px;border-radius:18px;
+ background:linear-gradient(145deg,#251b37,#100d18);
+ border:1px solid #49345f
+}
+.number-box strong{font-size:36px;display:block}
+.number-box span{font-size:10px;color:var(--muted)}
+.vs{color:#b995ef;font-size:12px;font-weight:900}
+.choice-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.choice-row button{padding:16px;border-radius:13px;color:white;font-weight:800;border:1px solid #59416f;background:#251b36}
+.choice-row button:first-child{background:linear-gradient(120deg,#286e61,#183b39)}
+.choice-row button:last-child{background:linear-gradient(120deg,#663b91,#38244e)}
+.slot-window{
+ display:flex;justify-content:center;gap:10px;padding:25px 10px;margin:20px 0;
+ background:linear-gradient(180deg,#0b0912,#241832,#0b0912);
+ border:1px solid #6c4a91;border-radius:19px;box-shadow:inset 0 0 30px #a879ff19
+}
+.reel{
+ width:29%;height:90px;display:grid;place-items:center;font-size:48px;
+ background:linear-gradient(180deg,#211b2e,#fff1,#211b2e);
+ border:1px solid #55416d;border-radius:13px
+}
+.reel.spin{animation:reelSpin .12s linear infinite}
+@keyframes reelSpin{0%{transform:translateY(-5px);filter:blur(2px)}50%{transform:translateY(5px);filter:blur(4px)}100%{transform:translateY(-5px);filter:blur(2px)}}
+.mine-info{display:flex;justify-content:space-between;gap:10px;margin:16px 0;font-size:12px;color:#c9b8e4}
+.mine-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:18px}
+.mine-cell{
+ aspect-ratio:1;border:1px solid #58416f;border-radius:11px;
+ background:linear-gradient(145deg,#302344,#171222);
+ color:white;font-size:24px;box-shadow:0 4px 12px #0004;
+ transition:transform .15s,background .2s
+}
+.mine-cell:active{transform:scale(.92)}
+.mine-cell.safe{background:linear-gradient(145deg,#14634d,#10392f);border-color:#54e4aa}
+.mine-cell.bomb{background:linear-gradient(145deg,#8a294d,#41152d);border-color:#ff739d;animation:boom .35s}
+.mine-cell:disabled{cursor:default}
+@keyframes boom{0%{transform:scale(.7)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+nav{
+ position:fixed;bottom:0;left:0;right:0;z-index:20;
+ display:flex;justify-content:space-around;
+ padding:11px 5px calc(11px + env(safe-area-inset-bottom));
+ background:#100d19eF;backdrop-filter:blur(22px);
+ border-top:1px solid #ffffff17
+}
+nav button{background:none;color:#89849b;font-size:10px;min-width:55px}
+nav button b{display:block;font-size:21px;margin-bottom:4px}
+nav button.active{color:#c49cff}
+footer{text-align:center;color:#5d566d;font-size:10px;margin-top:35px}
+@media(min-width:650px){
+ .games-grid{grid-template-columns:repeat(4,1fr)}
+ .game-card{min-height:185px}
+}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">RAINE</div>
-<div class="online">● GAMING PLATFORM</div>
+ <div class="logo">RAINE</div>
+ <div class="online">● PREMIUM GAMING</div>
 </header>
 
 <main>
-
 <section class="page active" id="home">
-<div class="welcome">
-<p class="muted">WELCOME TO RAINE</p>
-<h1>Твоя игровая территория.</h1>
-<p class="muted">Играй. Побеждай. Развивайся.</p>
-</div>
-<div class="balance">
-<small>ТВОЙ БАЛАНС</small>
-<div class="amount">500 <span class="currency">RC</span></div>
-<p class="muted">Демо-баланс интерфейса</p>
-</div>
-<h2 class="section-title">🎮 Игровой зал</h2>
-<div class="grid">
-<div class="game" onclick="openGame('dice')"><div class="emoji">🎲</div><h3>DICE</h3><p>Испытай удачу</p></div>
-<div class="game" onclick="openGame('higher')"><div class="emoji">📈</div><h3>HIGHER</h3><p>Больше или меньше</p></div>
-<div class="game" onclick="showPage('games')"><div class="emoji">🎰</div><h3>CASINO</h3><p>Игровой зал</p></div>
-<div class="game" onclick="showPage('top')"><div class="emoji">🏆</div><h3>RANKING</h3><p>Рейтинг игроков</p></div>
-</div>
+ <div class="hero">
+  <div class="eyebrow">WELCOME TO RAINE</div>
+  <h1>Твоя игра. <span>Твои правила.</span></h1>
+  <p class="muted">Добро пожаловать в новую игровую вселенную.</p>
+ </div>
+ <div class="balance">
+  <div class="balance-label">ТВОЙ БАЛАНС</div>
+  <div class="balance-number"><span id="homeBalance">500</span> <small>RC</small></div>
+  <div class="balance-foot">Единый игровой баланс RAINE</div>
+ </div>
+ <div class="section-head"><h2>Игровой зал</h2><span class="pill">4 ИГРЫ</span></div>
+ <div class="games-grid">
+  <div class="game-card" onclick="openGame('dice')"><span class="game-tag">x5 / x1.9</span><div class="game-icon">🎲</div><h3>DICE</h3><p>Брось кубики и проверь удачу</p></div>
+  <div class="game-card" onclick="openGame('higher')"><span class="game-tag">x1.9</span><div class="game-icon">📈</div><h3>HIGHER</h3><p>Угадай следующее число</p></div>
+  <div class="game-card" onclick="openGame('slots')"><span class="game-tag">до x8</span><div class="game-icon">🎰</div><h3>SLOTS</h3><p>Собери выигрышную комбинацию</p></div>
+  <div class="game-card" onclick="openGame('mines')"><span class="game-tag">до x...</span><div class="game-icon">💣</div><h3>MINES</h3><p>Найди безопасные клетки</p></div>
+ </div>
+ <div class="section-head"><h2>Твоя статистика</h2></div>
+ <div class="stat-grid">
+  <div class="stat"><strong id="homeGames">0</strong><span>Всего игр</span></div>
+  <div class="stat"><strong id="homeWins">0</strong><span>Победы</span></div>
+ </div>
 </section>
 
 <section class="page" id="games">
-<h1>🎮 Игровой зал</h1>
-<p class="muted" style="margin-top:8px">Выбери свою игру</p>
-<div class="grid" style="margin-top:22px">
-<div class="game" onclick="openGame('dice')"><div class="emoji">🎲</div><h3>DICE</h3><p>Кости и удача</p></div>
-<div class="game" onclick="openGame('higher')"><div class="emoji">📈</div><h3>HIGHER</h3><p>Больше или меньше</p></div>
-</div>
+ <div class="eyebrow">RAINE ARCADE</div><h1 style="margin-top:8px">Игровой зал</h1>
+ <p class="muted" style="margin:8px 0 20px">Выбери игру и начинай.</p>
+ <div class="games-grid">
+  <div class="game-card" onclick="openGame('dice')"><div class="game-icon">🎲</div><h3>DICE</h3><p>Кости</p></div>
+  <div class="game-card" onclick="openGame('higher')"><div class="game-icon">📈</div><h3>HIGHER</h3><p>Числа</p></div>
+  <div class="game-card" onclick="openGame('slots')"><div class="game-icon">🎰</div><h3>SLOTS</h3><p>Барабаны</p></div>
+  <div class="game-card" onclick="openGame('mines')"><div class="game-icon">💣</div><h3>MINES</h3><p>Мины</p></div>
+ </div>
 </section>
 
 <section class="page" id="top">
-<h1>🏆 Рейтинг RAINE</h1>
-<p class="muted" style="margin-top:8px">Лучшие игроки платформы</p>
-<div class="empty">🏆<br><br>Рейтинг пока пуст.<br>Скоро здесь появятся игроки!</div>
+ <div class="eyebrow">RAINE COMMUNITY</div><h1 style="margin-top:8px">🏆 Рейтинг</h1>
+ <div class="result" style="margin-top:22px">🏆<br>Рейтинг игроков появится после подключения общей базы данных.</div>
 </section>
 
 <section class="page" id="profile">
-<h1>👤 Профиль</h1>
-<div class="profile" style="margin-top:22px">
-<h2>Игрок RAINE</h2>
-<p class="muted" style="margin-top:8px">Уровень 1</p>
-</div>
-<div class="stat-grid">
-<div class="stat"><strong>0</strong><span>Победы</span></div>
-<div class="stat"><strong>0</strong><span>Поражения</span></div>
-<div class="stat"><strong>0</strong><span>Всего игр</span></div>
-<div class="stat"><strong>0 RC</strong><span>Выиграно</span></div>
-</div>
+ <div class="eyebrow">PLAYER ACCOUNT</div><h1 style="margin-top:8px">Профиль</h1>
+ <div class="panel" style="margin-top:20px">
+  <div style="font-size:35px">👤</div><h2 style="margin-top:10px">Игрок RAINE</h2>
+  <p class="muted" style="margin-top:5px">Уровень 1 · Premium Player</p>
+  <div class="balance-number" style="font-size:27px"><span id="profileBalance">500</span> <small>RC</small></div>
+ </div>
+ <div class="stat-grid">
+  <div class="stat"><strong id="profileWins">0</strong><span>Победы</span></div>
+  <div class="stat"><strong id="profileLosses">0</strong><span>Поражения</span></div>
+  <div class="stat"><strong id="profileGames">0</strong><span>Всего игр</span></div>
+  <div class="stat"><strong id="profileWon">0</strong><span>Получено RC</span></div>
+ </div>
+ <p class="muted" style="margin-top:15px">Статистика хранится в браузере этого устройства.</p>
 </section>
 
 <section class="page" id="dice">
-<button class="back" onclick="showPage('games')">← Назад</button>
-<h1>🎲 RAINE DICE</h1>
-<p class="muted" style="margin-top:10px">Игра в кости</p>
-<div class="card" style="margin-top:22px">
-<div class="emoji">🎲</div>
-<h2>Скоро здесь будет игра</h2>
-<p class="muted" style="margin-top:10px">Подключим настоящую механику RAINE DICE.</p>
-</div>
+ <button class="back" onclick="showPage('games')">← Игры</button>
+ <div class="game-head"><div class="eyebrow">GAME 01 / RAINE ARCADE</div><h1>🎲 DICE</h1><p class="muted">Два кубика. Один бросок. Твоя удача.</p></div>
+ <div class="panel">
+  <div class="balance-label">БАЛАНС: <strong id="diceBalance">500 RC</strong></div>
+  <div class="dice-stage"><div class="die" id="die1">⚀</div><div class="die" id="die2">⚀</div></div>
+  <div class="total">СУММА<strong id="diceTotal">—</strong></div>
+  <div class="field"><label>Ставка RC</label><input id="diceBet" type="number" min="1" step="1" value="10"></div>
+  <div class="field"><label>Тип ставки</label><select id="diceType" onchange="toggleDiceNumber()"><option value="number">Точное число · x5</option><option value="even">Чётное · x1.9</option><option value="odd">Нечётное · x1.9</option></select></div>
+  <div class="field" id="diceNumberField"><label>Выбери сумму</label><div class="number-row" id="diceNumbers"></div></div>
+  <button class="primary" id="diceButton" onclick="playDice()">БРОСИТЬ КУБИКИ</button>
+  <div class="result" id="diceResult">Выбери ставку и сделай бросок.</div>
+ </div>
 </section>
 
 <section class="page" id="higher">
-<button class="back" onclick="showPage('games')">← Назад</button>
-<h1>📈 RAINE HIGHER</h1>
-<p class="muted" style="margin-top:10px">Больше или меньше</p>
-<div class="card" style="margin-top:22px">
-<div class="emoji">📈</div>
-<h2>Скоро здесь будет игра</h2>
-<p class="muted" style="margin-top:10px">Подключим настоящую механику RAINE HIGHER.</p>
-</div>
+ <button class="back" onclick="showPage('games')">← Игры</button>
+ <div class="game-head"><div class="eyebrow">GAME 02 / RAINE ARCADE</div><h1>📈 HIGHER</h1><p class="muted">Угадай, будет следующее число выше или ниже.</p></div>
+ <div class="panel">
+  <div class="balance-label">БАЛАНС: <strong id="higherBalance">500 RC</strong></div>
+  <div class="higher-numbers">
+   <div class="number-box"><span>ТЕКУЩЕЕ</span><strong id="higherCurrent">?</strong></div>
+   <div class="vs">VS</div>
+   <div class="number-box"><span>СЛЕДУЮЩЕЕ</span><strong id="higherNext">?</strong></div>
+  </div>
+  <div class="field"><label>Ставка RC</label><input id="higherBet" type="number" min="1" step="1" value="10"></div>
+  <button class="primary" id="higherStart" onclick="startHigher()">НАЧАТЬ ИГРУ</button>
+  <div class="choice-row" id="higherChoices" style="display:none">
+   <button onclick="guessHigher('lower')">↓ МЕНЬШЕ</button>
+   <button onclick="guessHigher('higher')">↑ БОЛЬШЕ</button>
+  </div>
+  <div class="result" id="higherResult">Сделай ставку, затем угадай число.</div>
+ </div>
 </section>
 
-<footer>RAINE WEB · GAMING PLATFORM</footer>
+<section class="page" id="slots">
+ <button class="back" onclick="showPage('games')">← Игры</button>
+ <div class="game-head"><div class="eyebrow">GAME 03 / RAINE ARCADE</div><h1>🎰 SLOTS</h1><p class="muted">Поймай комбинацию на трёх барабанах.</p></div>
+ <div class="panel">
+  <div class="balance-label">БАЛАНС: <strong id="slotsBalance">500 RC</strong></div>
+  <div class="slot-window">
+   <div class="reel" id="reel1">🍒</div><div class="reel" id="reel2">💎</div><div class="reel" id="reel3">⭐</div>
+  </div>
+  <div class="field"><label>Ставка RC</label><input id="slotsBet" type="number" min="1" step="1" value="10"></div>
+  <button class="primary" id="slotsButton" onclick="playSlots()">ВРАЩАТЬ БАРАБАНЫ</button>
+  <div class="result" id="slotsResult">Три одинаковых символа — x8. Два одинаковых — x2.</div>
+ </div>
+</section>
+
+<section class="page" id="mines">
+ <button class="back" onclick="showPage('games')">← Игры</button>
+ <div class="game-head"><div class="eyebrow">GAME 04 / RAINE ARCADE</div><h1>💣 MINES</h1><p class="muted">Открывай безопасные клетки и забирай выигрыш вовремя.</p></div>
+ <div class="panel">
+  <div class="balance-label">БАЛАНС: <strong id="minesBalance">500 RC</strong></div>
+  <div class="field"><label>Ставка RC</label><input id="minesBet" type="number" min="1" step="1" value="10"></div>
+  <div class="field"><label>Количество мин</label><select id="mineCount"><option value="3">3 мины</option><option value="5" selected>5 мин</option><option value="7">7 мин</option><option value="10">10 мин</option><option value="15">15 мин</option></select></div>
+  <div class="mine-info"><span>Открыто: <strong id="safeCount">0</strong></span><span>Множитель: <strong id="mineMultiplier">x1.00</strong></span></div>
+  <div class="mine-grid" id="mineGrid"></div>
+  <button class="primary" id="mineStart" onclick="startMines()">НАЧАТЬ ИГРУ</button>
+  <button class="primary secondary" id="mineCashout" onclick="cashoutMines()" style="display:none">ЗАБРАТЬ ВЫИГРЫШ</button>
+  <div class="result" id="minesResult">Выбери ставку и количество мин.</div>
+ </div>
+</section>
+
+<footer>RAINE WEB · PREMIUM GAMING PLATFORM</footer>
 </main>
 
 <nav>
-<button class="active" onclick="showPage('home',this)"><b>⌂</b>Главная</button>
-<button onclick="showPage('games',this)"><b>🎮</b>Игры</button>
-<button onclick="showPage('top',this)"><b>🏆</b>Рейтинг</button>
-<button onclick="showPage('profile',this)"><b>👤</b>Профиль</button>
+ <button class="active" onclick="showPage('home',this)"><b>⌂</b>Главная</button>
+ <button onclick="showPage('games',this)"><b>🎮</b>Игры</button>
+ <button onclick="showPage('top',this)"><b>🏆</b>Рейтинг</button>
+ <button onclick="showPage('profile',this)"><b>👤</b>Профиль</button>
 </nav>
 
 <script>
+const DEFAULT={balance:500,games:0,wins:0,losses:0,won:0,lost:0};
+let data;
+try{
+ const old=JSON.parse(localStorage.getItem('raineData')||'null');
+ data=old&&typeof old==='object'?{...DEFAULT,...old}:{...DEFAULT};
+}catch(e){data={...DEFAULT};}
+data.balance=Number(data.balance);
+if(!Number.isFinite(data.balance)||data.balance<0)data.balance=500;
+
+function money(n){return Number(n).toFixed(2)}
+function save(){
+ try{localStorage.setItem('raineData',JSON.stringify(data))}catch(e){}
+ updateUI();
+}
+function updateUI(){
+ const b=money(data.balance);
+ ['homeBalance','profileBalance','diceBalance','higherBalance','slotsBalance','minesBalance'].forEach(id=>{
+  const el=document.getElementById(id);if(el)el.textContent=id==='homeBalance'||id==='profileBalance'?b:(b+' RC');
+ });
+ document.getElementById('homeGames').textContent=data.games;
+ document.getElementById('homeWins').textContent=data.wins;
+ document.getElementById('profileWins').textContent=data.wins;
+ document.getElementById('profileLosses').textContent=data.losses;
+ document.getElementById('profileGames').textContent=data.games;
+ document.getElementById('profileWon').textContent=money(data.won);
+}
 function showPage(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
-else document.querySelectorAll('nav button')[1].classList.add('active');
-window.scrollTo(0,0);
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else{
+  const index=['home','games','top','profile'].indexOf(id);
+  if(index>=0)document.querySelectorAll('nav button')[index].classList.add('active');
+  else document.querySelectorAll('nav button')[1].classList.add('active');
+ }
+ window.scrollTo(0,0);
 }
-function openGame(id){
-showPage(id);
+function openGame(id){showPage(id)}
+function validBet(id){
+ const v=Number(document.getElementById(id).value);
+ if(!Number.isSafeInteger(v)||v<1){return 0}
+ return v;
 }
+function canBet(bet,resultId){
+ const result=document.getElementById(resultId);
+ if(!bet){result.innerHTML='<span class="lose">Введи целую ставку от 1 RC.</span>';return false}
+ if(bet>data.balance){result.innerHTML='<span class="lose">Недостаточно RC.</span>';return false}
+ return true;
+}
+function recordWin(payout){
+ data.games++;data.wins++;data.won+=payout;
+ data.balance=Number((data.balance+payout).toFixed(2));save();
+}
+function recordLoss(bet){
+ data.games++;data.losses++;data.lost+=bet;
+ save();
+}
+
+/* DICE */
+let diceGuess=7;
+const faces=['','⚀','⚁','⚂','⚃','⚄','⚅'];
+const nums=document.getElementById('diceNumbers');
+for(let i=2;i<=12;i++){
+ const btn=document.createElement('button');btn.textContent=i;
+ if(i===7)btn.classList.add('selected');
+ btn.onclick=()=>{diceGuess=i;nums.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected')};
+ nums.appendChild(btn);
+}
+function toggleDiceNumber(){
+ document.getElementById('diceNumberField').style.display=document.getElementById('diceType').value==='number'?'block':'none';
+}
+function playDice(){
+ const button=document.getElementById('diceButton');
+ const result=document.getElementById('diceResult');
+ const bet=validBet('diceBet');
+ if(button.disabled||!canBet(bet,'diceResult'))return;
+ const type=document.getElementById('diceType').value;
+ button.disabled=true;result.textContent='Кубики в полёте...';
+ const d1=document.getElementById('die1'),d2=document.getElementById('die2');
+ d1.classList.remove('roll');d2.classList.remove('roll');
+ void d1.offsetWidth;d1.classList.add('roll');d2.classList.add('roll');
+ let ticks=0;
+ const timer=setInterval(()=>{
+  d1.textContent=faces[1+Math.floor(Math.random()*6)];
+  d2.textContent=faces[1+Math.floor(Math.random()*6)];
+  ticks++;
+  if(ticks>=10){
+   clearInterval(timer);
+   const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6),sum=a+b;
+   d1.textContent=faces[a];d2.textContent=faces[b];
+   document.getElementById('diceTotal').textContent=sum;
+   const won=type==='number'?sum===diceGuess:type==='even'?sum%2===0:sum%2!==0;
+   data.balance=Number((data.balance-bet).toFixed(2));
+   if(won){
+    const payout=bet*(type==='number'?5:1.9);
+    recordWin(payout);
+    result.innerHTML='<span class="win">ПОБЕДА! ✨</span><br>Выпало '+sum+'. Выплата: '+money(payout)+' RC';
+   }else{
+    recordLoss(bet);
+    result.innerHTML='<span class="lose">НЕ ПОВЕЗЛО</span><br>Выпало '+sum+'. Потеряно '+money(bet)+' RC';
+   }
+   updateUI();button.disabled=false;
+  }
+ },75);
+}
+
+/* HIGHER */
+let higherActive=false,higherBet=0,higherCurrent=0;
+function startHigher(){
+ const bet=validBet('higherBet');
+ if(higherActive||!canBet(bet,'higherResult'))return;
+ higherBet=bet;higherCurrent=1+Math.floor(Math.random()*99);
+ data.balance=Number((data.balance-bet).toFixed(2));save();
+ document.getElementById('higherCurrent').textContent=higherCurrent;
+ document.getElementById('higherNext').textContent='?';
+ document.getElementById('higherStart').style.display='none';
+ document.getElementById('higherChoices').style.display='grid';
+ document.getElementById('higherResult').textContent='Выбери: следующее число будет больше или меньше?';
+ higherActive=true;
+}
+function guessHigher(choice){
+ if(!higherActive)return;
+ const next=1+Math.floor(Math.random()*99);
+ document.getElementById('higherNext').textContent=next;
+ const result=document.getElementById('higherResult');
+ if(next===higherCurrent){
+  data.balance+=higherBet;data.games++;save();
+  result.innerHTML='<span>НИЧЬЯ</span><br>Числа совпали. Ставка возвращена.';
+ }else if((choice==='higher'&&next>higherCurrent)||(choice==='lower'&&next<higherCurrent)){
+  const payout=higherBet*1.9;recordWin(payout);
+  result.innerHTML='<span class="win">ВЕРНО! 🎉</span><br>'+higherCurrent+' → '+next+'<br>Выплата: '+money(payout)+' RC';
+ }else{
+  recordLoss(higherBet);
+  result.innerHTML='<span class="lose">НЕ УГАДАЛ</span><br>'+higherCurrent+' → '+next+'<br>Ставка потеряна.';
+ }
+ higherActive=false;
+ document.getElementById('higherChoices').style.display='none';
+ document.getElementById('higherStart').style.display='block';
+ updateUI();
+}
+
+/* SLOTS */
+const symbols=['🍒','🍋','🍇','⭐','💎','7️⃣'];
+function playSlots(){
+ const button=document.getElementById('slotsButton'),result=document.getElementById('slotsResult');
+ const bet=validBet('slotsBet');
+ if(button.disabled||!canBet(bet,'slotsResult'))return;
+ button.disabled=true;
+ const reels=[1,2,3].map(n=>document.getElementById('reel'+n));
+ reels.forEach(r=>r.classList.add('spin'));
+ result.textContent='Барабаны вращаются...';
+ let ticks=0;
+ const timer=setInterval(()=>{
+  reels.forEach(r=>r.textContent=symbols[Math.floor(Math.random()*symbols.length)]);
+  ticks++;
+  if(ticks>=15){
+   clearInterval(timer);
+   const outcome=reels.map(()=>symbols[Math.floor(Math.random()*symbols.length)]);
+   reels.forEach((r,i)=>{r.textContent=outcome[i];r.classList.remove('spin')});
+   data.balance=Number((data.balance-bet).toFixed(2));
+   let multiplier=0;
+   if(outcome[0]===outcome[1]&&outcome[1]===outcome[2])multiplier=8;
+   else if(outcome[0]===outcome[1]||outcome[0]===outcome[2]||outcome[1]===outcome[2])multiplier=2;
+   if(multiplier){
+    const payout=bet*multiplier;recordWin(payout);
+    result.innerHTML='<span class="win">КОМБИНАЦИЯ! 🎉</span><br>'+outcome.join(' ')+'<br>Выплата x'+multiplier+' = '+money(payout)+' RC';
+   }else{
+    recordLoss(bet);
+    result.innerHTML='<span class="lose">НЕТ КОМБИНАЦИИ</span><br>'+outcome.join(' ')+'<br>Ставка потеряна.';
+   }
+   updateUI();button.disabled=false;
+  }
+ },85);
+}
+
+/* MINES */
+let mineActive=false,mineBet=0,mineTotal=5,mineSet=[],safeOpened=0,mineMultiplier=1;
+function makeMineGrid(){
+ const grid=document.getElementById('mineGrid');grid.innerHTML='';
+ for(let i=0;i<25;i++){
+  const cell=document.createElement('button');cell.className='mine-cell';cell.textContent='?';
+  cell.disabled=true;cell.dataset.index=i;grid.appendChild(cell);
+ }
+}
+function startMines(){
+ if(mineActive)return;
+ const bet=validBet('minesBet');
+ if(!canBet(bet,'minesResult'))return;
+ mineBet=bet;mineTotal=Number(document.getElementById('mineCount').value);
+ mineSet=[];
+ while(mineSet.length<mineTotal){
+  const n=Math.floor(Math.random()*25);if(!mineSet.includes(n))mineSet.push(n);
+ }
+ safeOpened=0;mineMultiplier=1;mineActive=true;
+ data.balance=Number((data.balance-bet).toFixed(2));save();
+ document.getElementById('safeCount').textContent='0';
+ document.getElementById('mineMultiplier').textContent='x1.00';
+ document.getElementById('mineStart').style.display='none';
+ document.getElementById('mineCashout').style.display='block';
+ document.getElementById('minesResult').textContent='Поле готово. Выбирай клетки!';
+ makeMineGrid();
+ document.querySelectorAll('.mine-cell').forEach(cell=>{
+  cell.disabled=false;cell.onclick=()=>openMine(Number(cell.dataset.index),cell);
+ });
+}
+function openMine(index,cell){
+ if(!mineActive||cell.disabled)return;
+ cell.disabled=true;
+ if(mineSet.includes(index)){
+  cell.textContent='💣';cell.classList.add('bomb');
+  document.querySelectorAll('.mine-cell').forEach(c=>{
+   c.disabled=true;
+   if(mineSet.includes(Number(c.dataset.index)))c.textContent='💣';
+  });
+  mineActive=false;recordLoss(mineBet);
+  document.getElementById('minesResult').innerHTML='<span class="lose">БА-БАХ! 💥</span><br>Ты нашёл мину. Ставка потеряна.';
+  endMines();return;
+ }
+ cell.textContent='💎';cell.classList.add('safe');safeOpened++;
+ const probability=(25-mineTotal-safeOpened+1)/(25-safeOpened+1);
+ mineMultiplier*=1/probability*0.97;
+ document.getElementById('safeCount').textContent=safeOpened;
+ document.getElementById('mineMultiplier').textContent='x'+mineMultiplier.toFixed(2);
+ document.getElementById('minesResult').innerHTML='<span class="win">БЕЗОПАСНО! 💎</span><br>Текущий выигрыш: '+money(mineBet*mineMultiplier)+' RC';
+ if(safeOpened===25-mineTotal)cashoutMines();
+}
+function cashoutMines(){
+ if(!mineActive||safeOpened===0)return;
+ const payout=mineBet*mineMultiplier;
+ mineActive=false;recordWin(payout);
+ document.getElementById('minesResult').innerHTML='<span class="win">ВЫИГРЫШ ЗАБРАН! ✨</span><br>Получено: '+money(payout)+' RC';
+ document.querySelectorAll('.mine-cell').forEach(c=>{
+  c.disabled=true;
+  if(mineSet.includes(Number(c.dataset.index)))c.textContent='💣';
+ });
+ endMines();
+}
+function endMines(){
+ document.getElementById('mineStart').style.display='block';
+ document.getElementById('mineCashout').style.display='none';
+ document.querySelectorAll('.mine-cell').forEach(c=>c.disabled=true);
+ updateUI();
+}
+
+makeMineGrid();
+updateUI();
 </script>
 </body>
 </html>
